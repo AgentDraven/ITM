@@ -107,6 +107,10 @@ for (const slug of ['play', 'journal', 'ama', 'admin', 'diag']) {
   if (fs.existsSync(src)) copyFile(src, path.join(dist, slug, 'index.html'));
 }
 
+// Training is a standalone page inside the portal, reachable by direct URL
+// only (/training). It is intentionally not linked from any page or nav.
+copyTree(path.join(root, 'training'), path.join(dist, 'training'));
+
 if (fs.existsSync(path.join(root, 'portal', 'legal.html'))) {
   copyFile(path.join(root, 'portal', 'legal.html'), path.join(dist, 'legal.html'));
 }

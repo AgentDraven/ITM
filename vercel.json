@@ -10,6 +10,8 @@
     { "source": "/legal/terms", "destination": "/legal/terms.html" },
     { "source": "/play", "destination": "/play/index.html" },
     { "source": "/play/", "destination": "/play/index.html" },
+    { "source": "/training", "destination": "/training/index.html" },
+    { "source": "/training/", "destination": "/training/index.html" },
     { "source": "/journal", "destination": "/journal/index.html" },
     { "source": "/journal/", "destination": "/journal/index.html" },
     { "source": "/ama", "destination": "/ama/index.html" },

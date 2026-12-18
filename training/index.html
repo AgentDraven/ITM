@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ITM Training — ITM Integrated Touch, taught by SeFhak</title>
+  <meta name="description" content="ITM Integrated Touch: SeFhak's massage and Reiki taught as one integrated method. Foundation Weekend, Practitioner Level, and a clear boundary standard. A private certificate of completion in her method.">
+  <link rel="stylesheet" href="/css/portal.css">
+  <style>
+    .t-hero-img { margin-top: 26px; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+    .t-hero-img img { display: block; width: 100%; height: auto; }
+    .t-hero-img figcaption { margin: 0; padding: 12px 18px; background: rgba(255,255,255,0.04); color: var(--muted); font-size: 0.92rem; }
+    .t-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px; margin-top: 20px; }
+    .t-stat { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: rgba(16,27,46,0.88); text-align: center; }
+    .t-stat b { display: block; font-size: 1.7rem; color: var(--accent); }
+    .t-stat span { color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+    .t-section { margin-top: 48px; }
+    .t-figure { margin: 28px 0 0; border: 1px solid var(--line); border-radius: 22px; overflow: hidden; }
+    .t-figure img { display: block; width: 100%; height: auto; }
+    .t-figure figcaption { margin: 0; padding: 12px 18px; background: rgba(16,27,46,0.88); color: var(--muted); font-size: 0.92rem; }
+    .t-tabs { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0; }
+    .t-tabs button { min-height: 44px; padding: 0 18px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--text); font: inherit; font-weight: 800; cursor: pointer; }
+    .t-tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: #061019; }
+    .t-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; }
+    @media (max-width: 760px) { .t-cols { grid-template-columns: 1fr; } }
+    .t-cols h3 { margin-top: 0; font-size: 1rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--accent-2); }
+    .t-schedule { width: 100%; border-collapse: collapse; }
+    .t-schedule td { padding: 8px 6px; border-bottom: 1px dashed var(--line); vertical-align: top; }
+    .t-schedule td:first-child { font-weight: 800; color: var(--accent); white-space: nowrap; width: 96px; }
+    .t-schedule tr:last-child td { border-bottom: none; }
+    .t-tick { list-style: none; margin: 0; padding: 0; }
+    .t-tick li { position: relative; padding: 6px 0 6px 26px; }
+    .t-tick li::before { content: ""; position: absolute; left: 2px; top: 14px; width: 13px; height: 7px; border-left: 3px solid var(--accent); border-bottom: 3px solid var(--accent); transform: rotate(-45deg); }
+    .t-level-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+    .t-price { font-size: 1.5rem; font-weight: 800; color: var(--accent); white-space: nowrap; }
+    .t-price small { display: block; font-size: 0.78rem; color: var(--muted); font-weight: 700; text-align: right; }
+    .t-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 18px; }
+    .t-chip { padding: 5px 13px; border: 1px solid var(--line); border-radius: 999px; color: var(--accent); font-size: 0.85rem; font-weight: 700; }
+    .t-note { margin-top: 18px; padding: 12px 16px; border-left: 3px solid var(--accent-2); background: rgba(139,183,255,0.08); color: var(--text); }
+    .t-rules { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 18px; }
+    @media (max-width: 760px) { .t-rules { grid-template-columns: 1fr; } }
+    .t-rule { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: rgba(255,255,255,0.03); }
+    .t-rule b { display: block; margin-bottom: 4px; color: var(--text); }
+    .t-rule p { margin: 0; }
+    .t-scope { border: 2px solid var(--accent); }
+    .t-earn-out { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-top: 18px; }
+    .t-earn-cell { border: 1px solid var(--line); border-radius: 18px; padding: 18px; background: rgba(255,255,255,0.03); text-align: center; }
+    .t-earn-cell b { display: block; font-size: 1.8rem; color: var(--accent); }
+    .t-earn-cell span { color: var(--muted); font-size: 0.9rem; font-weight: 700; }
+    .t-slider-row { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+    .t-slider-row label { font-weight: 800; color: var(--text); min-width: 240px; }
+    .t-slider-row input[type="range"] { flex: 1 1 220px; min-height: 36px; accent-color: var(--accent); }
+    details.t-faq { border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin-top: 12px; background: rgba(16,27,46,0.88); }
+    details.t-faq summary { cursor: pointer; font-weight: 800; color: var(--text); }
+    details.t-faq p { margin: 10px 0 2px; }
+    .t-form { display: grid; gap: 10px; max-width: 680px; }
+    .t-form label { color: var(--text); font-weight: 700; }
+    .t-form input, .t-form select { width: 100%; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: rgba(9,17,31,0.72); color: var(--text); font: inherit; }
+    .t-form .button { width: fit-content; border: 0; cursor: pointer; font: inherit; }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <nav class="topline">
+      <a href="/">ITM</a>
+      <span>MERIT Powered</span>
+    </nav>
+
+    <section class="hero">
+      <p class="eyebrow">Training · Now forming the first cohort</p>
+      <h1>ITM Integrated Touch</h1>
+      <p class="lede">Learn to read the body with your hands, and settle the energy with your presence. One session, both skills — massage and Reiki taught as a single, integrated method.</p>
+      <p>Taught by <strong style="color:var(--text)">SeFhak</strong>, founder of Integrate Therapeutic Massage (ITM).</p>
+      <figure class="t-hero-img" style="margin-bottom:0">
+        <img src="/training/assets/instructor-guiding-hands.webp" alt="SeFhak guiding a student's hands during hands-on massage practice in a calm studio">
+        <figcaption>Small cohorts, hands-on practice, a teacher in the room at every step.</figcaption>
+      </figure>
+      <div class="t-stats">
+        <div class="t-stat"><b>2</b><span>Levels to certificate</span></div>
+        <div class="t-stat"><b>8</b><span>Students max per cohort</span></div>
+        <div class="t-stat"><b>16 hrs</b><span>Foundation Weekend</span></div>
+        <div class="t-stat"><b>40 hrs</b><span>Practitioner Level</span></div>
+      </div>
+    </section>
+
+    <section class="t-section" id="blend">
+      <div class="section-heading">
+        <p class="eyebrow">The blend</p>
+        <h2>One method, not two services</h2>
+        <p>Most training teaches massage technique and energy work as separate tracks. SeFhak's practice has never separated them — and neither does this training. Students learn the blend the way she actually works: hands that listen, and presence that settles.</p>
+      </div>
+      <div class="cards">
+        <article class="card">
+          <p class="eyebrow">The hands</p>
+          <h3>Therapeutic massage</h3>
+          <p>Pressure, pacing, and touch that reads tissue: where the body holds, where it lets go, and how much is enough. Technique grounded in anatomy and in listening through the hands.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">The presence</p>
+          <h3>Reiki</h3>
+          <p>Stillness, intention, and energetic awareness woven into the session rather than added at the end. Students learn when to work, when to wait, and how to hold a room.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">The integration</p>
+          <h3>The ITM way</h3>
+          <p>The signature is the seam: moving between deep tissue work and quiet energetic holds inside one unbroken session, so the client experiences one treatment, not two.</p>
+        </article>
+      </div>
+      <figure class="t-figure">
+        <img src="/training/assets/reiki-hands.webp" alt="Hands held in a quiet, still Reiki position above a resting client" loading="lazy">
+        <figcaption>The presence half of the blend: stillness, intention, and energetic awareness, woven into the session.</figcaption>
+      </figure>
+    </section>
+
+    <section class="t-section" id="program">
+      <div class="section-heading">
+        <p class="eyebrow">The program</p>
+        <h2>How the training is structured</h2>
+        <p>Two levels take a student from first principles to a certificate of completion in the ITM method. A third, instructor level opens later, once the first cohorts have proven the path. Use the tabs to walk through each level.</p>
+      </div>
+
+      <div class="t-tabs" role="tablist" aria-label="Training levels">
+        <button role="tab" aria-selected="true" data-panel="p1" id="t1">Level 1 · Foundation Weekend</button>
+        <button role="tab" aria-selected="false" data-panel="p2" id="t2">Level 2 · Practitioner</button>
+        <button role="tab" aria-selected="false" data-panel="p3" id="t3">Level 3 · Instructor (later)</button>
+      </div>
+
+      <article class="panel" id="p1" role="tabpanel" aria-labelledby="t1" style="margin-top:0">
+        <div class="t-level-head">
+          <h2 style="margin:0">Foundation Weekend</h2>
+          <div class="t-price">$495<small>draft introductory tuition</small></div>
+        </div>
+        <p>The doorway into the method. Two full days of principles and first hands-on practice, in a small group, with the boundary standard taught before anyone touches a table.</p>
+        <div class="t-chips">
+          <span class="t-chip">2 days · Sat–Sun</span><span class="t-chip">16 hours</span><span class="t-chip">Max 8 students</span><span class="t-chip">No experience required</span>
+        </div>
+        <div class="t-cols">
+          <div>
+            <h3>Weekend schedule</h3>
+            <table class="t-schedule">
+              <tr><td>Sat 9:00</td><td>Welcome, the ITM philosophy, and the boundary standard — consent, draping, stop-any-time</td></tr>
+              <tr><td>Sat 10:30</td><td>Reading the body: touch, pressure, and pacing fundamentals</td></tr>
+              <tr><td>Sat 13:30</td><td>The basic ITM sequence, part one — guided practice in pairs, observed</td></tr>
+              <tr><td>Sat 16:00</td><td>Reiki foundations: presence, grounding, and energetic hygiene</td></tr>
+              <tr><td>Sun 9:00</td><td>The basic ITM sequence, part two — weaving in the energetic holds</td></tr>
+              <tr><td>Sun 13:30</td><td>Full practice sessions, given and received, with instructor feedback</td></tr>
+              <tr><td>Sun 16:30</td><td>Reiki refresher / attunement where lineage permits, closing circle, next steps</td></tr>
+            </table>
+          </div>
+          <div>
+            <h3>You leave with</h3>
+            <ul class="t-tick">
+              <li>The complete basic ITM sequence, start to finish</li>
+              <li>The boundary standard, practised — not just read</li>
+              <li>Reiki foundations for presence and self-care</li>
+              <li>A foundation workbook and practice log</li>
+              <li>Eligibility to enrol in the Practitioner Level</li>
+            </ul>
+            <p class="t-note"><strong>Good to know:</strong> the Foundation Weekend stands on its own. Many students take it for their own practice and never go further — that is a complete outcome, not a half-finished one.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel" id="p2" role="tabpanel" aria-labelledby="t2" style="margin-top:0" hidden>
+        <div class="t-level-head">
+          <h2 style="margin:0">Practitioner Level</h2>
+          <div class="t-price">$1,495<small>draft introductory tuition</small></div>
+        </div>
+        <p>Where the blend becomes a practice. Supervised sessions, real case notes, and an observed assessment — ending in a certificate of completion in the ITM method.</p>
+        <div class="t-chips">
+          <span class="t-chip">6 weeks</span><span class="t-chip">40 hours total</span><span class="t-chip">Max 8 students</span><span class="t-chip">Foundation Weekend required</span>
+        </div>
+        <div class="t-cols">
+          <div>
+            <h3>What it includes</h3>
+            <ul class="t-tick">
+              <li>4 supervised practice clinics (16 hrs) — full sessions on volunteer clients, observed and debriefed</li>
+              <li>Advanced sequence work (8 hrs) — deeper tissue integration and longer energetic holds</li>
+              <li>Case notes practicum (6 hrs) — 6 documented practice sessions with written feedback</li>
+              <li>Session craft (6 hrs) — intake, communication, holding difficult moments, closing well</li>
+              <li>Observed assessment (4 hrs) — one full session, assessed against the ITM standard</li>
+            </ul>
+          </div>
+          <div>
+            <h3>To complete</h3>
+            <ul class="t-tick">
+              <li>Attend all clinics and workshops</li>
+              <li>Submit 6 case notes that meet the documentation standard</li>
+              <li>Pass the observed full-session assessment</li>
+              <li>Uphold the boundary standard throughout — it is assessed, too</li>
+            </ul>
+            <p class="t-note"><strong>On completion:</strong> a signed certificate of completion in ITM Integrated Touch, and a listing as an ITM-trained practitioner. What that certificate does — and does not — mean is set out plainly in the scope note below.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel" id="p3" role="tabpanel" aria-labelledby="t3" style="margin-top:0" hidden>
+        <div class="t-level-head">
+          <h2 style="margin:0">Instructor Level</h2>
+          <div class="t-price">Later<small>opens after the first cohorts</small></div>
+        </div>
+        <p>For practitioners who want to teach the method themselves. This level opens only after the first Practitioner cohorts have run and the curriculum has been refined in SeFhak's own room — quality first, growth second.</p>
+        <div class="t-chips">
+          <span class="t-chip">By invitation</span><span class="t-chip">Practitioner certificate required</span><span class="t-chip">Assisting hours + mentored teaching</span>
+        </div>
+        <div class="t-cols">
+          <div>
+            <h3>The shape of it</h3>
+            <ul class="t-tick">
+              <li>Assist at a full Foundation Weekend and Practitioner cycle</li>
+              <li>Teach supervised segments with SeFhak observing</li>
+              <li>Learn to hold the boundary standard as the person in charge of the room</li>
+            </ul>
+          </div>
+          <div>
+            <h3>Why it waits</h3>
+            <ul class="t-tick">
+              <li>A method taught by many hands has to be proven in one pair first</li>
+              <li>Interest-list members hear first when it opens</li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="boundaries">
+      <p class="eyebrow">Boundaries</p>
+      <h2>The boundary standard</h2>
+      <p>This is not fine print. The structure of this training carries the boundaries, so no one — student or teacher — has to enforce them alone, in the moment. Every rule below is agreed in writing before the first hands-on session.</p>
+      <div class="t-rules">
+        <div class="t-rule">
+          <b>Paid enrolment only</b>
+          <p>Every seat is enrolled and paid in advance. There are no trades, no barter sessions, and no exceptions — for anyone, at any level.</p>
+        </div>
+        <div class="t-rule">
+          <b>Group or observed practice</b>
+          <p>Hands-on practice happens in the group room or under observation. Students are never practising alone behind a closed door.</p>
+        </div>
+        <div class="t-rule">
+          <b>Written consent, draping, stop-any-time</b>
+          <p>Consent, draping, and stop-any-time rules are explained, agreed, and signed before hands-on work begins — and “stop” is complete the moment it is said, by anyone, for any reason.</p>
+        </div>
+        <div class="t-rule">
+          <b>Screening at enrolment</b>
+          <p>Every applicant answers two questions: what do you want to learn, and what is your current practice? Enrolment is confirmed only after SeFhak has read the answers.</p>
+        </div>
+        <div class="t-rule">
+          <b>The teacher can end any session</b>
+          <p>SeFhak can end any session, exercise, or enrolment, at any time, for any reason, without debate. It is stated here, in advance, so it never has to be argued live.</p>
+        </div>
+        <div class="t-rule">
+          <b>Therapeutic and energetic training only</b>
+          <p>That is the whole of what is taught and practised here. The line is stated in every description of the program, and it does not move.</p>
+        </div>
+      </div>
+      <p style="margin:20px 0 0;color:var(--text)"><em>Serious learners want a teacher whose room feels safe and professional. Here, it is built in.</em></p>
+    </section>
+
+    <section class="panel t-scope" id="scope">
+      <p class="eyebrow">In plain sight</p>
+      <h2>What this certificate is — and is not</h2>
+      <p><strong style="color:var(--text)">This is a private certificate of completion in SeFhak's method.</strong> It certifies that you trained in ITM Integrated Touch, completed the practice requirements, and were assessed against the ITM standard.</p>
+      <p><strong style="color:var(--text)">It is not CAMTC certification, and it does not by itself license anyone to practise massage.</strong> In California, CAMTC certification requires <strong style="color:var(--text)">500 hours of education from approved schools</strong>. If your goal is to practise massage professionally, you will need that approved-school path as well — this training is designed to sit alongside it, and it is an excellent foundation for it.</p>
+      <p style="margin-bottom:0">We say this on the first page, not the last, because a program worth trusting is honest about its own edges.</p>
+    </section>
+
+    <section class="t-section" id="pricing">
+      <div class="section-heading">
+        <p class="eyebrow">Tuition</p>
+        <h2>Tuition, in the open</h2>
+        <p>Introductory pricing for the first cohorts. Small groups are the model — every cohort is capped at 8 students so practice stays observed and feedback stays personal.</p>
+      </div>
+      <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+        <article class="card">
+          <p class="eyebrow">Level 1 · Draft tuition</p>
+          <h3>Foundation Weekend — $495</h3>
+          <p>Two full days, 16 hours. Workbook and practice log included. A $150 deposit holds your seat; the balance is due one week before the weekend.</p>
+          <ul class="t-tick">
+            <li>Full basic ITM sequence</li>
+            <li>Boundary standard training</li>
+            <li>Reiki foundations</li>
+            <li>Pathway to Practitioner Level</li>
+          </ul>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Level 2 · Draft tuition</p>
+          <h3>Practitioner Level — $1,495</h3>
+          <p>Six weeks, 40 hours. Supervised clinics, case-note feedback, and the observed assessment. Payment plan: three instalments — $495, then $500 and $500.</p>
+          <ul class="t-tick">
+            <li>4 supervised practice clinics</li>
+            <li>6 case notes with written feedback</li>
+            <li>Observed final assessment</li>
+            <li>Certificate of completion in the ITM method</li>
+          </ul>
+        </article>
+      </div>
+      <p class="notice" style="margin-top:18px"><strong>Please note:</strong> these are draft introductory figures for the first cohorts, published so you can plan — SeFhak may adjust them before enrolment formally opens. Interest-list members are told first, and the price you enrol at is the price you pay.</p>
+    </section>
+
+    <section class="panel" id="earn">
+      <p class="eyebrow">What you get back</p>
+      <h2>What your practice could bring in</h2>
+      <p>Training is an investment in your own hands. Move the sliders to a pace that feels honest for your life, and see what the work could add up to — and how quickly the training pays for itself.</p>
+      <div class="t-slider-row">
+        <label for="earn-price">What you charge per session: <span id="earn-price-n">$120</span></label>
+        <input type="range" id="earn-price" min="90" max="160" step="5" value="120">
+      </div>
+      <div class="t-slider-row">
+        <label for="earn-sessions">Sessions you give each week: <span id="earn-sessions-n">5</span></label>
+        <input type="range" id="earn-sessions" min="1" max="15" step="1" value="5">
+      </div>
+      <div class="t-earn-out">
+        <div class="t-earn-cell"><b id="earn-week">$600</b><span>Coming in each week</span></div>
+        <div class="t-earn-cell"><b id="earn-month">$2,600</b><span>Coming in each month</span></div>
+        <div class="t-earn-cell"><b id="earn-cover-f">5 sessions</b><span>Sessions to cover the Foundation Weekend ($495)</span></div>
+        <div class="t-earn-cell"><b id="earn-cover-full">17 sessions</b><span>Sessions to cover the full pathway ($1,990)</span></div>
+      </div>
+      <p id="earn-story" style="margin:18px 0 0;color:var(--text)"></p>
+      <p style="margin:10px 0 0">These are simple, honest sums based on the price and pace you choose — Bay Area sessions commonly sit in the range on the slider. What you actually build depends on your practice, and the community below exists to help you build it.</p>
+    </section>
+
+    <section class="t-section" id="community">
+      <div class="section-heading">
+        <p class="eyebrow">After the training</p>
+        <h2>You do not practise alone</h2>
+        <p>A certificate is a weekend and six weeks. A practice is years. The ITM community is built so the support lasts as long as the work does.</p>
+      </div>
+      <figure class="t-figure" style="margin-top:0">
+        <img src="/training/assets/cohort-community.webp" alt="A small cohort of students learning and practising together in a warm studio" loading="lazy">
+        <figcaption>Your cohort is the first circle. It is not the last one.</figcaption>
+      </figure>
+      <div class="cards" style="margin-top:16px">
+        <article class="card">
+          <p class="eyebrow">Learn together</p>
+          <h3>Your cohort, your first circle</h3>
+          <p>You learn in a small group of at most 8, practising on and with each other under SeFhak's eye. The people you train with become the people you call — for practice trades in your own time, for hard questions, for company on the slow weeks.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Stay connected</p>
+          <h3>The alumni circle</h3>
+          <p>Graduates stay in the circle: regular alumni gatherings, practice evenings, and a shared room — in person and online — where ITM practitioners keep learning from each other's hands long after their own cohort ends.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Keep growing</p>
+          <h3>Continuing support</h3>
+          <p>The teaching does not stop at the assessment. Alumni get refresher sessions, case discussions with SeFhak, and first word of advanced workshops — so the method keeps deepening instead of fading.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Build your practice</p>
+          <h3>Help building your clientele</h3>
+          <p>Practical help turning skill into a living: how to talk about the work, price a session with confidence, ask for referrals, and hold your own boundaries with clients — the same standard you trained under, carried into your own room.</p>
+        </article>
+        <article class="card">
+          <p class="eyebrow">Belong</p>
+          <h3>Part of the ITM community</h3>
+          <p>ITM-trained practitioners are listed as part of the community, gather at ITM events, and are the first considered when teaching-assistant and Instructor Level places open. You are joining a lineage of practice, not just finishing a course.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="t-section" id="who">
+      <div class="section-heading">
+        <p class="eyebrow">Fit</p>
+        <h2>Who this is for</h2>
+      </div>
+      <div class="t-cols">
+        <article class="card">
+          <h3 style="margin-top:0">A good fit if you…</h3>
+          <ul class="t-tick">
+            <li>Already practise massage, Reiki, or bodywork and want to integrate the two the way SeFhak does</li>
+            <li>Are a student on the approved-school path and want a method to grow into</li>
+            <li>Learn best hands-on, in a small room, with a teacher watching and correcting</li>
+            <li>Want clear, professional boundaries as part of the training — not as an afterthought</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 style="margin-top:0">Not the right fit if you…</h3>
+          <ul class="t-tick">
+            <li>Need a licence to practise massage — that requires the 500-hour approved-school route (see the scope note above)</li>
+            <li>Are looking for informal trades or one-off swaps rather than a structured program</li>
+            <li>Want a large lecture format; this training is deliberately small and observed</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="t-section" id="faq">
+      <div class="section-heading">
+        <p class="eyebrow">FAQ</p>
+        <h2>Questions, answered plainly</h2>
+      </div>
+      <details class="t-faq">
+        <summary>Do I need experience to take the Foundation Weekend?</summary>
+        <p>No. The weekend is designed as the doorway. If you already hold a massage credential or Reiki training, you will move faster through the basics — and the integration work will still be new.</p>
+      </details>
+      <details class="t-faq">
+        <summary>Will this certificate let me work as a massage therapist?</summary>
+        <p>Not by itself. This is a private certificate of completion in SeFhak's method. California CAMTC certification requires 500 hours from approved schools, and practising professionally requires following your local rules. Many students take this training alongside, or after, that path.</p>
+      </details>
+      <details class="t-faq">
+        <summary>Why are cohorts capped at 8?</summary>
+        <p>Because practice is observed. With 8 students, SeFhak can watch every pair, correct hands in the moment, and keep the room exactly as safe as the boundary standard promises. Bigger would be easier to sell and worse to teach.</p>
+      </details>
+      <details class="t-faq">
+        <summary>Can I trade sessions or services instead of paying tuition?</summary>
+        <p>No — and that is deliberate. Paid enrolment only, no trades or barter, is the first rule of the boundary standard. It keeps every relationship in the program clean and professional from day one.</p>
+      </details>
+      <details class="t-faq">
+        <summary>Is Reiki attunement included?</summary>
+        <p>The Foundation Weekend includes Reiki foundations and, where SeFhak's lineage permits her to pass it on, a refresher or attunement. The details for each cohort are confirmed in the enrolment information.</p>
+      </details>
+      <details class="t-faq">
+        <summary>When does the first cohort run?</summary>
+        <p>Dates are set once the interest list shows a full cohort is ready — join the list below and you will be the first to hear, before dates are announced anywhere else.</p>
+      </details>
+    </section>
+
+    <section class="panel" id="interest">
+      <p class="eyebrow">Interest list</p>
+      <h2>Join the interest list</h2>
+      <p>Be first to hear when the Foundation Weekend opens. No payment, no obligation — just your name on the list, and one email when dates are set. Enter your details and we’ll prepare a message for ITM, copy it so you can text it if preferred, and open your mail app addressed to the ITM contact.</p>
+      <p class="contact-details" style="color:var(--text)">ITM contact: <strong>hello@itm.example</strong></p>
+      <form id="interest-form" class="t-form">
+        <label for="interest-name">Your name</label>
+        <input id="interest-name" name="name" autocomplete="name" placeholder="Your name" required>
+        <label for="interest-email">Your email</label>
+        <input id="interest-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+        <label for="interest-level">Level you are interested in</label>
+        <select id="interest-level" name="level">
+          <option value="Foundation Weekend">Foundation Weekend</option>
+          <option value="Practitioner Level">Practitioner Level</option>
+          <option value="Both levels / the full pathway">Both levels / the full pathway</option>
+          <option value="Not sure yet">Not sure yet</option>
+        </select>
+        <label for="interest-practice">What is your current practice? (a line or two)</label>
+        <input id="interest-practice" name="practice" placeholder="e.g. Reiki practitioner, massage student, just beginning">
+        <button class="button" type="submit">Create email + copy for text</button>
+        <p id="interest-status" class="notice" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <a href="/legal.html">Legal</a>
+    <a href="/terms.html">Terms</a>
+    <a href="/#schedule">Schedule</a>
+    <a href="/#contact">Contact us</a>
+    <a href="/subs/">Subscriber access</a>
+    <span>MERIT Powered</span>
+  </footer>
+
+  <script>
+    // Level tabs
+    (function () {
+      var tabs = Array.prototype.slice.call(document.querySelectorAll('.t-tabs [role="tab"]'));
+      tabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          tabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            document.getElementById(t.getAttribute('data-panel')).hidden = true;
+          });
+          tab.setAttribute('aria-selected', 'true');
+          document.getElementById(tab.getAttribute('data-panel')).hidden = false;
+        });
+      });
+    })();
+
+    // What your practice could bring in
+    (function () {
+      var price = document.getElementById('earn-price');
+      var sessions = document.getElementById('earn-sessions');
+      var priceN = document.getElementById('earn-price-n');
+      var sessionsN = document.getElementById('earn-sessions-n');
+      var week = document.getElementById('earn-week');
+      var month = document.getElementById('earn-month');
+      var coverF = document.getElementById('earn-cover-f');
+      var coverFull = document.getElementById('earn-cover-full');
+      var story = document.getElementById('earn-story');
+      function money(x) { return '$' + x.toLocaleString('en-US'); }
+      function update() {
+        var p = parseInt(price.value, 10);
+        var s = parseInt(sessions.value, 10);
+        var weekly = p * s;
+        var monthly = Math.round(weekly * 52 / 12);
+        var needF = Math.ceil(495 / p);
+        var needFull = Math.ceil(1990 / p);
+        var weeksF = Math.max(1, Math.ceil(needF / s));
+        priceN.textContent = money(p);
+        sessionsN.textContent = s;
+        week.textContent = money(weekly);
+        month.textContent = money(monthly);
+        coverF.textContent = needF + (needF === 1 ? ' session' : ' sessions');
+        coverFull.textContent = needFull + (needFull === 1 ? ' session' : ' sessions');
+        story.textContent = 'At ' + money(p) + ' a session and ' + s + (s === 1 ? ' session' : ' sessions') + ' a week, the Foundation Weekend has paid for itself after about ' + needF + ' sessions — roughly ' + weeksF + (weeksF === 1 ? ' week' : ' weeks') + ' of practice. Everything after that is your practice, earning.';
+      }
+      price.addEventListener('input', update);
+      sessions.addEventListener('input', update);
+      update();
+    })();
+
+    // Interest list — same pattern as the ITM contact form:
+    // prepare the message, copy it for texting, open the mail app.
+    (function () {
+      var form = document.getElementById('interest-form');
+      if (!form) return;
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+        var name = document.getElementById('interest-name').value.trim() || 'ITM visitor';
+        var email = document.getElementById('interest-email').value.trim();
+        var level = document.getElementById('interest-level').value;
+        var practice = document.getElementById('interest-practice').value.trim();
+        var subject = 'ITM Training interest list — ' + name;
+        var body = [
+          'Hello ITM,',
+          '',
+          'Please add me to the ITM Integrated Touch training interest list.',
+          '',
+          'Name: ' + name,
+          'Reply email: ' + email,
+          'Interested in: ' + level,
+          'Current practice: ' + (practice || '—'),
+          '',
+          'List: ITM by SeFhak · Tag: training interest'
+        ].join('\n');
+        var status = document.getElementById('interest-status');
+        var mailto = 'mailto:hello@itm.example?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+        var copied = navigator.clipboard && navigator.clipboard.writeText
+          ? navigator.clipboard.writeText(body)
+          : Promise.reject(new Error('clipboard unavailable'));
+        copied.then(function () {
+          status.hidden = false;
+          status.textContent = 'Message copied. You can paste it into a text message. Opening your mail app…';
+        }).catch(function () {
+          status.hidden = false;
+          status.textContent = 'Your mail app is opening. If needed, copy the prepared message from the email body to text it.';
+        }).finally(function () {
+          window.location.href = mailto;
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
